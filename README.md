@@ -1,86 +1,129 @@
-# CivicTriage — Petition Triage Engine for Citizen Grievances
+# PetitionIQ – AI-Powered Petition Triage Engine
 
-An end-to-end AI-powered civic grievance triage platform built with **React + TypeScript + Tailwind CSS**, **FastAPI + SQLAlchemy**, and **Sentence-Transformers (`paraphrase-multilingual-MiniLM-L12-v2`) + scikit-learn**.
+PetitionIQ is an AI-powered petition triage system designed to help government departments efficiently process and prioritize citizen grievances. It automatically classifies petitions by department, identifies urgency levels, detects duplicate complaints, and supports multilingual citizen submissions.
 
-## Architecture
+## 🚀 Key Features
 
-```
-petition-triage-engine/
-├── dataset/                  # Deterministic synthetic generator (seed=42) & leakage-free splits
-├── ml/                       # Preprocessing, language detection, training, & inference engine
-│   └── artifacts/            # Saved joblib classifiers, metadata & evaluation_metrics.json
-├── backend/                  # FastAPI REST API, JWT RBAC auth, SQLAlchemy models & Postgres SQL
-│   └── migrations/           # PostgreSQL DDL migration (001_initial_postgres.sql)
-├── frontend/                 # React 18 + TypeScript + Vite + Tailwind CSS v4 (Citizen & Clerk UIs)
-├── tests/                    # Automated ML pipeline & FastAPI E2E integration tests
-└── docs/                     # API docs, Dataset docs, Model Eval Report, QA Report, Demo Script
-```
+- **Department Classification:** Automatically categorizes petitions into relevant departments such as Water, Roads, Electricity, Sanitation, Health, and Police.
+- **Urgency Detection:** Identifies the urgency of complaints using machine learning and safety-related keyword rules.
+- **Duplicate Detection:** Detects similar or repeated petitions using text similarity techniques.
+- **Multilingual Support:** Supports English, Tamil, Hindi, and Telugu through multilingual embeddings and a bilingual civic glossary.
+- **Voice Input:** Supports offline speech-to-text using Whisper Tiny for microphone input and WAV file uploads.
+- **Citizen Portal:** Allows citizens to submit petitions and track their status.
+- **Clerk Dashboard:** Helps officials review, prioritize, and process incoming petitions.
 
-## Prerequisites
-- **Python 3.11+** (tested on Python 3.14)
-- **Node.js 20+** and **npm 10+**
-- **PostgreSQL 15+** (optional for production; zero-config SQLite is used automatically by default)
+## 🛠️ Tech Stack
 
-## Setup & Run Commands
+- **Programming Language:** Python
+- **Frontend:** Streamlit
+- **Machine Learning:** Scikit-learn
+- **NLP:** TF-IDF, Logistic Regression, multilingual MiniLM embeddings
+- **Voice Recognition:** OpenAI Whisper Tiny
+- **Data Storage:** CSV / SQLite (depending on the configured application version)
 
-### 1. Backend & ML Setup
+## 📊 Model Evaluation
+
+| Component | Evaluation Result |
+|---|---:|
+| Urgency Classification Accuracy | 96.2% |
+| Urgency Classification F1-score | 0.967 |
+| Duplicate Detection F1-score | 0.80 |
+| Duplicate Detection Precision | 93.3% |
+| Duplicate Detection Recall | 70.0% |
+| Zero-shot Multilingual Department Accuracy | 68.2% |
+
+*Note: Multilingual department accuracy represents zero-shot evaluation on Tamil, Hindi, and Telugu petitions using a model trained on English data.*
+
+## ⚠️ Limitations and Future Improvements
+
+PetitionIQ may misclassify complaints when similar terms appear across departments. For example, a community sump-cleaning complaint belonging to the Water Department was predicted as Sanitation.
+
+Future improvements include:
+- Adding mixed-language training samples.
+- Improving context-aware department classification.
+- Flagging low-confidence predictions for manual review.
+- Benchmarking voice transcription accuracy using real recordings.
+- Integrating IndicTrans2 and IndicBERT for enhanced multilingual processing.
+- Adding external SMS and email notifications.
+
+## ⚙️ Installation and Setup
+
+### 1. Clone the Repository
+
 ```bash
+git clone <repository-url>
 cd petition-triage-engine
-python -m venv .venv
-# Windows:
-.\.venv\Scripts\activate
-# Linux/macOS:
-# source .venv/bin/activate
+```
 
+### 2. Create a Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+Activate it:
+
+**Windows**
+```bash
+venv\Scripts\activate
+```
+
+**Linux / macOS**
+```bash
+source venv/bin/activate
+```
+
+### 3. Install Dependencies
+
+```bash
 pip install -r requirements.txt
-
-# Generate synthetic dataset (334 English + 22 multilingual petitions)
-python dataset/generate_dataset.py
-
-# Train & evaluate ML models (downloads paraphrase-multilingual-MiniLM-L12-v2 on first run)
-python -m ml.train
 ```
 
-### 2. Environment Variables & Database Setup
-Copy `.env.example` to `.env` if customizing:
-- Default (`SQLite`): works out-of-the-box at `backend/petition_triage.db` with automatic schema creation & seed data.
-- **PostgreSQL**: create database `petition_triage`, run `backend/migrations/001_initial_postgres.sql`, and set:
-  ```env
-  DATABASE_URL=postgresql+psycopg2://postgres:password@localhost:5432/petition_triage
-  SECRET_KEY=your-secure-random-secret
-  ```
+### 4. Run the Application
 
-### 3. Start Backend Server
 ```bash
-# From project root (petition-triage-engine):
-.\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --reload
+streamlit run app.py
 ```
-API docs available at `http://127.0.0.1:8000/docs`.
 
-### 4. Start Frontend Dev Server
+The application will open in your browser.
+
+## 📁 Project Structure
+
+```text
+petition-triage-engine/
+│
+├── app.py
+├── src/
+│   ├── engine.py
+│   ├── generate_data.py
+│   ├── train_eval.py
+│   ├── predict.py
+│   ├── voice.py
+│   └── multilingual.py
+│
+├── data/
+│   └── petitions.csv
+│
+├── results/
+│   ├── metrics.json
+│   ├── errors/
+│   └── confusion_matrix/
+│
+├── tests/
+│   └── test_basic.py
+│
+├── requirements.txt
+└── README.md
+```
+
+## 🧪 Run Tests
+
 ```bash
-cd frontend
-npm install
-npm run dev
-```
-Open `http://localhost:5173`.
-
-## Demo Accounts
-| Role | Email | Password |
-|---|---|---|
-| Senior Triage Clerk | `clerk@civic.gov.in` | `Clerk@2026` |
-| Municipal Commissioner (Admin) | `admin@civic.gov.in` | `Admin@2026` |
-| Citizen | `citizen@example.com` | `Citizen@2026` |
-
-## Testing Commands
-```bash
-# Run all ML & API integration tests
-.\.venv\Scripts\python.exe -m pytest -v
-
-# Frontend TypeScript & production build check
-cd frontend && npm run build
+pytest
 ```
 
-## Deployment
-- **Backend:** Run behind Gunicorn/Uvicorn workers (`uvicorn backend.app.main:app --host 0.0.0.0 --port 8000`) with `DATABASE_URL` pointing to managed PostgreSQL and `ENVIRONMENT=production`.
-- **Frontend:** Run `npm run build` in `frontend/` and serve `frontend/dist/` via Nginx, Cloudflare Pages, or Vercel with `/api` proxied to the FastAPI backend.
+## 🎯 Impact
+
+PetitionIQ aims to reduce manual petition sorting, identify urgent citizen grievances, highlight repeated complaints, and support faster and more organized grievance redressal.
+
+**Built for HackNorth – Polar Edition | Problem Statement 1.3**
