@@ -1,0 +1,763 @@
+{
+  "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "classifier_type": "LogisticRegression (L2-regularized, class_weight=balanced)",
+  "dataset_sizes": {
+    "train": 228,
+    "val": 53,
+    "test": 53,
+    "multilingual_test": 22
+  },
+  "department": {
+    "val": {
+      "accuracy": 0.9434,
+      "weighted_precision": 0.9532,
+      "weighted_recall": 0.9434,
+      "weighted_f1": 0.9436,
+      "macro_precision": 0.9501,
+      "macro_recall": 0.9444,
+      "macro_f1": 0.9422,
+      "labels": [
+        "Water",
+        "Roads",
+        "Electricity",
+        "Sanitation",
+        "Health",
+        "Police"
+      ],
+      "confusion_matrix": [
+        [
+          5,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          10,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          6,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          12,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          7,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          10
+        ]
+      ],
+      "per_class": {
+        "Water": {
+          "precision": 1.0,
+          "recall": 0.8333,
+          "f1": 0.9091,
+          "support": 6
+        },
+        "Roads": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 10
+        },
+        "Electricity": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 6
+        },
+        "Sanitation": {
+          "precision": 0.9231,
+          "recall": 1.0,
+          "f1": 0.96,
+          "support": 12
+        },
+        "Health": {
+          "precision": 0.7778,
+          "recall": 1.0,
+          "f1": 0.875,
+          "support": 7
+        },
+        "Police": {
+          "precision": 1.0,
+          "recall": 0.8333,
+          "f1": 0.9091,
+          "support": 12
+        }
+      },
+      "misclassified_indices": [
+        {
+          "index": 17,
+          "true": "Water",
+          "pred": "Sanitation"
+        },
+        {
+          "index": 20,
+          "true": "Police",
+          "pred": "Health"
+        },
+        {
+          "index": 23,
+          "true": "Police",
+          "pred": "Health"
+        }
+      ]
+    },
+    "test": {
+      "accuracy": 0.9057,
+      "weighted_precision": 0.9353,
+      "weighted_recall": 0.9057,
+      "weighted_f1": 0.9074,
+      "macro_precision": 0.9005,
+      "macro_recall": 0.9206,
+      "macro_f1": 0.8946,
+      "labels": [
+        "Water",
+        "Roads",
+        "Electricity",
+        "Sanitation",
+        "Health",
+        "Police"
+      ],
+      "confusion_matrix": [
+        [
+          12,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          9,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          9,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          7,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          3,
+          6
+        ]
+      ],
+      "per_class": {
+        "Water": {
+          "precision": 1.0,
+          "recall": 0.8571,
+          "f1": 0.9231,
+          "support": 14
+        },
+        "Roads": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 9
+        },
+        "Electricity": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 9
+        },
+        "Sanitation": {
+          "precision": 0.7778,
+          "recall": 1.0,
+          "f1": 0.875,
+          "support": 7
+        },
+        "Health": {
+          "precision": 0.625,
+          "recall": 1.0,
+          "f1": 0.7692,
+          "support": 5
+        },
+        "Police": {
+          "precision": 1.0,
+          "recall": 0.6667,
+          "f1": 0.8,
+          "support": 9
+        }
+      },
+      "misclassified_indices": [
+        {
+          "index": 5,
+          "true": "Police",
+          "pred": "Health"
+        },
+        {
+          "index": 9,
+          "true": "Water",
+          "pred": "Sanitation"
+        },
+        {
+          "index": 34,
+          "true": "Police",
+          "pred": "Health"
+        },
+        {
+          "index": 42,
+          "true": "Police",
+          "pred": "Health"
+        },
+        {
+          "index": 44,
+          "true": "Water",
+          "pred": "Sanitation"
+        }
+      ]
+    },
+    "multilingual_test": {
+      "accuracy": 0.6818,
+      "weighted_precision": 0.7971,
+      "weighted_recall": 0.6818,
+      "weighted_f1": 0.6879,
+      "macro_precision": 0.7798,
+      "macro_recall": 0.7083,
+      "macro_f1": 0.6913,
+      "labels": [
+        "Water",
+        "Roads",
+        "Electricity",
+        "Sanitation",
+        "Health",
+        "Police"
+      ],
+      "confusion_matrix": [
+        [
+          3,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          2,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          3
+        ]
+      ],
+      "per_class": {
+        "Water": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571,
+          "support": 4
+        },
+        "Roads": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "support": 4
+        },
+        "Electricity": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667,
+          "support": 4
+        },
+        "Sanitation": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667,
+          "support": 4
+        },
+        "Health": {
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571,
+          "support": 3
+        },
+        "Police": {
+          "precision": 0.4286,
+          "recall": 1.0,
+          "f1": 0.6,
+          "support": 3
+        }
+      },
+      "misclassified_indices": [
+        {
+          "index": 1,
+          "true": "Roads",
+          "pred": "Police"
+        },
+        {
+          "index": 3,
+          "true": "Sanitation",
+          "pred": "Police"
+        },
+        {
+          "index": 12,
+          "true": "Water",
+          "pred": "Roads"
+        },
+        {
+          "index": 13,
+          "true": "Roads",
+          "pred": "Police"
+        },
+        {
+          "index": 14,
+          "true": "Electricity",
+          "pred": "Police"
+        },
+        {
+          "index": 15,
+          "true": "Sanitation",
+          "pred": "Health"
+        },
+        {
+          "index": 19,
+          "true": "Electricity",
+          "pred": "Roads"
+        }
+      ]
+    }
+  },
+  "urgency": {
+    "val": {
+      "accuracy": 0.9434,
+      "weighted_precision": 0.9534,
+      "weighted_recall": 0.9434,
+      "weighted_f1": 0.943,
+      "macro_precision": 0.9559,
+      "macro_recall": 0.95,
+      "macro_f1": 0.948,
+      "labels": [
+        "Critical",
+        "High",
+        "Medium",
+        "Low"
+      ],
+      "confusion_matrix": [
+        [
+          14,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          12,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          13,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          11
+        ]
+      ],
+      "per_class": {
+        "Critical": {
+          "precision": 0.8235,
+          "recall": 1.0,
+          "f1": 0.9032,
+          "support": 14
+        },
+        "High": {
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.8889,
+          "support": 15
+        },
+        "Medium": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 13
+        },
+        "Low": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 11
+        }
+      },
+      "misclassified_indices": [
+        {
+          "index": 6,
+          "true": "High",
+          "pred": "Critical"
+        },
+        {
+          "index": 9,
+          "true": "High",
+          "pred": "Critical"
+        },
+        {
+          "index": 51,
+          "true": "High",
+          "pred": "Critical"
+        }
+      ]
+    },
+    "test": {
+      "accuracy": 0.9623,
+      "weighted_precision": 0.9623,
+      "weighted_recall": 0.9623,
+      "weighted_f1": 0.9623,
+      "macro_precision": 0.9674,
+      "macro_recall": 0.9674,
+      "macro_f1": 0.9674,
+      "labels": [
+        "Critical",
+        "High",
+        "Medium",
+        "Low"
+      ],
+      "confusion_matrix": [
+        [
+          13,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          16,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          9,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          13
+        ]
+      ],
+      "per_class": {
+        "Critical": {
+          "precision": 0.9286,
+          "recall": 0.9286,
+          "f1": 0.9286,
+          "support": 14
+        },
+        "High": {
+          "precision": 0.9412,
+          "recall": 0.9412,
+          "f1": 0.9412,
+          "support": 17
+        },
+        "Medium": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 9
+        },
+        "Low": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 13
+        }
+      },
+      "misclassified_indices": [
+        {
+          "index": 17,
+          "true": "Critical",
+          "pred": "High"
+        },
+        {
+          "index": 19,
+          "true": "High",
+          "pred": "Critical"
+        }
+      ]
+    },
+    "multilingual_test": {
+      "accuracy": 0.5455,
+      "weighted_precision": 0.6773,
+      "weighted_recall": 0.5455,
+      "weighted_f1": 0.5202,
+      "macro_precision": 0.5594,
+      "macro_recall": 0.5457,
+      "macro_f1": 0.5069,
+      "labels": [
+        "Critical",
+        "High",
+        "Medium",
+        "Low"
+      ],
+      "confusion_matrix": [
+        [
+          7,
+          1,
+          0,
+          0
+        ],
+        [
+          9,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "per_class": {
+        "Critical": {
+          "precision": 0.4375,
+          "recall": 0.875,
+          "f1": 0.5833,
+          "support": 8
+        },
+        "High": {
+          "precision": 0.8,
+          "recall": 0.3077,
+          "f1": 0.4444,
+          "support": 13
+        },
+        "Medium": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1
+        },
+        "Low": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "misclassified_indices": [
+        {
+          "index": 3,
+          "true": "High",
+          "pred": "Critical"
+        },
+        {
+          "index": 4,
+          "true": "High",
+          "pred": "Critical"
+        },
+        {
+          "index": 5,
+          "true": "High",
+          "pred": "Critical"
+        },
+        {
+          "index": 7,
+          "true": "High",
+          "pred": "Critical"
+        },
+        {
+          "index": 8,
+          "true": "Critical",
+          "pred": "High"
+        },
+        {
+          "index": 13,
+          "true": "High",
+          "pred": "Critical"
+        },
+        {
+          "index": 15,
+          "true": "High",
+          "pred": "Critical"
+        },
+        {
+          "index": 16,
+          "true": "High",
+          "pred": "Critical"
+        },
+        {
+          "index": 17,
+          "true": "High",
+          "pred": "Critical"
+        },
+        {
+          "index": 21,
+          "true": "High",
+          "pred": "Critical"
+        }
+      ]
+    }
+  },
+  "duplicate_detection": {
+    "num_pairs": 60,
+    "positive_pairs": 20,
+    "negative_pairs": 40,
+    "optimal_threshold": 0.6,
+    "best_metrics": {
+      "threshold": 0.6,
+      "accuracy": 0.8833,
+      "precision": 0.9333,
+      "recall": 0.7,
+      "f1": 0.8
+    },
+    "threshold_sweep": [
+      {
+        "threshold": 0.6,
+        "accuracy": 0.8833,
+        "precision": 0.9333,
+        "recall": 0.7,
+        "f1": 0.8
+      },
+      {
+        "threshold": 0.65,
+        "accuracy": 0.8833,
+        "precision": 1.0,
+        "recall": 0.65,
+        "f1": 0.7879
+      },
+      {
+        "threshold": 0.7,
+        "accuracy": 0.8667,
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1": 0.75
+      },
+      {
+        "threshold": 0.72,
+        "accuracy": 0.8167,
+        "precision": 1.0,
+        "recall": 0.45,
+        "f1": 0.6207
+      },
+      {
+        "threshold": 0.75,
+        "accuracy": 0.8167,
+        "precision": 1.0,
+        "recall": 0.45,
+        "f1": 0.6207
+      },
+      {
+        "threshold": 0.78,
+        "accuracy": 0.7833,
+        "precision": 1.0,
+        "recall": 0.35,
+        "f1": 0.5185
+      },
+      {
+        "threshold": 0.8,
+        "accuracy": 0.7667,
+        "precision": 1.0,
+        "recall": 0.3,
+        "f1": 0.4615
+      },
+      {
+        "threshold": 0.85,
+        "accuracy": 0.7,
+        "precision": 1.0,
+        "recall": 0.1,
+        "f1": 0.1818
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "embedding_dim": 384,
+  "departments": [
+    "Water",
+    "Roads",
+    "Electricity",
+    "Sanitation",
+    "Health",
+    "Police"
+  ],
+  "urgencies": [
+    "Critical",
+    "High",
+    "Medium",
+    "Low"
+  ],
+  "default_duplicate_threshold": 0.6,
+  "dept_confidence_review_threshold": 0.6,
+  "urgency_confidence_review_threshold": 0.55,
+  "seed": 42
+}
